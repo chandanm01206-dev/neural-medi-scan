@@ -1,0 +1,124 @@
+{
+    "theme_and_archetype": {
+        "domain": "Medical / Healthcare SaaS",
+        "theme": "LIGHT",
+        "archetype": "4 (Swiss & High-Contrast adapted for Medical)",
+        "description": "A highly professional, objective, and trustworthy clinical interface. Focuses on data clarity, crisp boundaries, and authoritative typography. Employs a dark blue/white color scheme to convey stability and medical precision, avoiding the 'fintech bro' dark mode and 'playful' AI startup aesthetics."
+    },
+    "typography": {
+        "heading_font": "Manrope",
+        "body_font": "IBM Plex Sans",
+        "rationale": "Manrope provides clean, highly legible, authoritative headings without feeling overly corporate. IBM Plex Sans brings a technical, exact, and clinical feel to dense medical data and reports.",
+        "hierarchy": {
+            "h1": "text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-900",
+            "h2": "text-2xl lg:text-3xl font-bold tracking-tight text-slate-800",
+            "h3": "text-xl font-semibold tracking-tight text-slate-800",
+            "h4": "text-sm font-bold uppercase tracking-[0.2em] text-slate-500",
+            "body": "text-base font-normal leading-relaxed text-slate-700",
+            "small_label": "text-xs font-medium uppercase tracking-wider text-slate-500"
+        }
+    },
+    "color_palette": {
+        "primary": {
+            "DEFAULT": "#0F172A",
+            "description": "Deep Navy / Slate 900. Used for brand presence, primary headings, and deep-trust elements."
+        },
+        "brand_accent": {
+            "DEFAULT": "#2563EB",
+            "hover": "#1D4ED8",
+            "description": "Clinical Blue. Used for CTAs, active states, and focus rings."
+        },
+        "background": {
+            "page": "#F8FAFC",
+            "surface": "#FFFFFF",
+            "description": "Slate 50 for the main app background to provide subtle contrast against crisp White cards/surfaces."
+        },
+        "border": {
+            "DEFAULT": "#E2E8F0",
+            "focus": "#94A3B8"
+        },
+        "severity": {
+            "normal": {
+                "bg": "#D1FAE5",
+                "text": "#065F46",
+                "border": "#A7F3D0",
+                "indicator": "#10B981"
+            },
+            "low": {
+                "bg": "#DBEAFE",
+                "text": "#1E40AF",
+                "border": "#BFDBFE",
+                "indicator": "#3B82F6"
+            },
+            "medium": {
+                "bg": "#FEF3C7",
+                "text": "#92400E",
+                "border": "#FDE68A",
+                "indicator": "#F59E0B"
+            },
+            "high": {
+                "bg": "#FEE2E2",
+                "text": "#B91C1C",
+                "border": "#FECACA",
+                "indicator": "#EF4444"
+            },
+            "critical": {
+                "bg": "#7F1D1D",
+                "text": "#FEF2F2",
+                "border": "#450A0A",
+                "indicator": "#DC2626"
+            }
+        }
+    },
+    "spacing_and_layout": {
+        "strategy": "The 'Control Room' Grid",
+        "description": "Dense, highly structured bento-style layout for the results view. Eliminates empty space while maintaining clear visual hierarchy.",
+        "container": "max-w-7xl mx-auto px-6 py-12",
+        "grid_system": {
+            "base": "grid grid-cols-1 lg:grid-cols-12 gap-6",
+            "image_preview_col": "lg:col-span-4",
+            "diagnostic_report_col": "lg:col-span-8"
+        },
+        "upload_area": "w-full border-2 border-dashed border-slate-300 bg-slate-50 hover:bg-slate-100 hover:border-blue-500 transition-colors p-16 flex flex-col items-center justify-center rounded-xl",
+        "surfaces": "Flat Solid. bg-white border border-slate-200 rounded-xl shadow-sm. NO glassmorphism. Sharp inner contrasts."
+    },
+    "visual_enhancers": {
+        "medical_language": "Include subtle 'scan grid' overlays on the uploaded image preview. Use 1px tracking lines (like a crosshair) in the image inspector. Incorporate a 'scanning' laser animation during the loading state.",
+        "icons": "Use 'lucide-react'. Key icons: Activity (vital signs), BrainCircuit (AI), Stethoscope, ShieldAlert, FileText, Download, UploadCloud.",
+        "loading_state": "Do not use standard spinners. Use a combination of a pulsating medical crosshair, a scanning laser bar moving over a placeholder image, and technical 'analyzing data...' text updates."
+    },
+    "components": {
+        "badges": "Shadcn Badge. Overridden with specific severity colors defined in palette. Must include a small pulsing dot indicator next to the text.",
+        "progress_bar": "Shadcn Progress. Used for the Confidence Score. Color must correspond to severity (e.g., green for normal confidence, red if critical).",
+        "report_sections": "Use Shadcn Accordion for dense data (Operations, Precautions) or a flat stacked card list with sticky headers for scrolling. Given the clinical nature, flat stacked is preferred so doctors can scan everything quickly.",
+        "buttons": "Shadcn Button. Primary: bg-blue-600 hover:bg-blue-700 text-white. Secondary (Scan Another): outline border-slate-300 text-slate-700 hover:bg-slate-50.",
+        "toast": "Sonner. Used for upload success, analysis completion, and PDF download initialization."
+    },
+    "image_urls": [
+        {
+            "url": "https://images.unsplash.com/photo-1743046813915-94cf6d5e6942?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MjJ8MHwxfHNlYXJjaHwxfHxtZWRpY2FsJTIwYWJzdHJhY3QlMjBnZW9tZXRyaWMlMjBiYWNrZ3JvdW5kJTIwd2hpdGUlMjBibHVlfGVufDB8fHx8MTc4MTYzNDk1Mnww&ixlib=rb-4.1.0&q=85",
+            "description": "Abstract white and blue medical geometric background. Use as a very subtle, low-opacity background for the hero/upload section to add depth without distraction.",
+            "category": "background"
+        },
+        {
+            "url": "https://images.unsplash.com/photo-1711409645921-ef3db0501f96?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1MDV8MHwxfHNlYXJjaHwxfHxicmFpbiUyMG1yaSUyMHNjYW4lMjBwcm9mZXNzaW9uYWx8ZW58MHx8fHwxNzgxNjM0OTUxfDA&ixlib=rb-4.1.0&q=85",
+            "description": "Professional brain MRI scan. Use as the placeholder/demo image in the recent scans history or as an example in the empty state of the upload zone.",
+            "category": "placeholder_scan"
+        }
+    ],
+    "accessibility_and_testing": {
+        "data_testid_rules": "All interactive elements MUST include data-testid. Examples: `data-testid='upload-dropzone'`, `data-testid='download-pdf-button'`, `data-testid='scan-another-button'`, `data-testid='severity-badge'`, `data-testid='confidence-meter'`.",
+        "contrast": "Ensure all text against colored badges meets a 4.5:1 ratio. Dark blue headers must be high contrast against white backgrounds.",
+        "motion": "Respect prefers-reduced-motion for the scanning laser animation. Ensure it can gracefully fall back to a simple progress bar."
+    },
+    "instructions_to_main_agent": [
+        "1. Setup tailwind.config.js to include the exact color palette (primary: slate-900, brand_accent: blue-600) and fonts (Manrope, IBM Plex Sans).",
+        "2. Implement a single-page architecture: Header (Logo + Title), Main View (Upload Area OR Results Dashboard), Footer (AI Disclaimer).",
+        "3. Build the Results Dashboard using a 'Control Room' bento grid. Left column: Image preview with overlay UI. Right column: Stacked cards for Diagnosis, Symptoms, Causes, etc.",
+        "4. For PDF generation, consider 'react-to-pdf' or 'html2canvas' + 'jspdf' and attach it to the 'Download PDF Report' button.",
+        "5. Implement a robust animated loading state simulating 'AI processing' with steps (e.g., 'Extracting features...', 'Applying ML model...', 'Generating report...').",
+        "6. Create a simple 'Recent Scans' horizontal list or sidebar using thumbnails (you can use the MRI image URL provided as a mock past scan).",
+        "7. DO NOT use placeholder text like 'Lorem Ipsum' or via.placeholder.com. Use the provided image URLs.",
+        "8. Ensure all sections explicitly listed in the problem statement (Diagnosis, Symptoms, Causes, Medicines, Operations, Precautions, Risk Assessment) are present in the report UI."
+    ]
+}

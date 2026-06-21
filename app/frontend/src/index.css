@@ -1,0 +1,217 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --background: 210 40% 98%;
+        --foreground: 222 47% 11%;
+        --card: 0 0% 100%;
+        --card-foreground: 222 47% 11%;
+        --popover: 0 0% 100%;
+        --popover-foreground: 222 47% 11%;
+        --primary: 222 47% 11%;
+        --primary-foreground: 210 40% 98%;
+        --secondary: 210 40% 96%;
+        --secondary-foreground: 222 47% 11%;
+        --muted: 210 40% 96%;
+        --muted-foreground: 215 16% 47%;
+        --accent: 217 91% 60%;
+        --accent-foreground: 0 0% 100%;
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 0 0% 100%;
+        --border: 214 32% 91%;
+        --input: 214 32% 91%;
+        --ring: 217 91% 60%;
+        --radius: 0.75rem;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-border;
+    }
+
+    html,
+    body,
+    #root {
+        height: 100%;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        background-image:
+            radial-gradient(circle at 0% 0%, rgba(37, 99, 235, 0.05), transparent 40%),
+            radial-gradient(circle at 100% 100%, rgba(15, 23, 42, 0.04), transparent 40%);
+        background-attachment: fixed;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5 {
+        font-family: "Manrope", system-ui, sans-serif;
+        letter-spacing: -0.01em;
+    }
+
+    .mono {
+        font-family: "IBM Plex Mono", monospace;
+    }
+}
+
+/* Custom medical UI bits */
+.scan-grid {
+    background-image:
+        linear-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+.crosshair::before,
+.crosshair::after {
+    content: "";
+    position: absolute;
+    background: rgba(37, 99, 235, 0.6);
+}
+
+.crosshair::before {
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 1px;
+}
+
+.crosshair::after {
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+}
+
+.scanner-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent 0%, #2563EB 40%, #60A5FA 50%, #2563EB 60%, transparent 100%);
+    box-shadow: 0 0 22px 5px rgba(37, 99, 235, 0.55);
+    animation: scanner 2.4s linear infinite;
+}
+
+@keyframes scanner {
+    0% {
+        transform: translateY(0%);
+        opacity: 0.2;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100%);
+        opacity: 0.2;
+    }
+}
+
+.dot-pulse {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: currentColor;
+    box-shadow: 0 0 0 0 currentColor;
+    animation: dotpulse 1.6s infinite;
+}
+
+@keyframes dotpulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(0, 0, 0, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.stagger > * {
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+.stagger > *:nth-child(1) {
+    animation-delay: 0.05s;
+}
+
+.stagger > *:nth-child(2) {
+    animation-delay: 0.12s;
+}
+
+.stagger > *:nth-child(3) {
+    animation-delay: 0.19s;
+}
+
+.stagger > *:nth-child(4) {
+    animation-delay: 0.26s;
+}
+
+.stagger > *:nth-child(5) {
+    animation-delay: 0.33s;
+}
+
+.stagger > *:nth-child(6) {
+    animation-delay: 0.40s;
+}
+
+.stagger > *:nth-child(7) {
+    animation-delay: 0.47s;
+}
+
+.stagger > *:nth-child(8) {
+    animation-delay: 0.54s;
+}
+
+::selection {
+    background: #1E40AF;
+    color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scanner-line,
+    .dot-pulse,
+    .fade-in,
+    .stagger > * {
+        animation: none !important;
+    }
+}
